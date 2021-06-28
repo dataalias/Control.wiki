@@ -163,104 +163,89 @@ The Subscription entity manages the source to destinations mappings for each pub
 
 |Attribute Name|Data Type|Nullable|Description|
 |--------------|---------|--------|-----------|
-SUBSCRIPTION_ID	INTEGER	NOT NULL	Sequence generated primary key value. Uniquely identifies each subscriber that is recorded in the table.
-PUBLICATION_ID	INTEGER	NOT NULL	Identifies the associated publication.
-SUBSCRIBER_ID	INTEGER	NOT NULL	Identifies the associated subscriber.
-SUBSCRIPTION_CODE	VARCHAR	NOT NULL	 
-DESTINATION_ENTITY	VARCHAR	NOT NULL	 
-SUBSCRIPTION_NAME	VARCHAR	NOT NULL	 
-DESTINATION_TYPE	VARCHAR	NOT NULL	 
-PROCESS_NAME	VARCHAR	NOT NULL	 
-START_DATE	DATE	NOT NULL	 
-END_DATE	DATE	NULL	 
-CREATED_DATE	DATE	NOT NULL	Date that the record was created in the entity.
-CREATED_BY	VARCHAR	NOT NULL	Identifies the user that created the record in the entity.
-MODIFIED_DATE	DATE	NULL	Date that the record was last modified in the entity.
-MODIFIED_BY	VARCHAR	NULL	Identifies the user that last modified the record in the entity.
+|SUBSCRIPTION_ID|	INTEGER|NOT NULL|	Sequence generated primary key value. Uniquely identifies each subscriber that is recorded in the table.
+|PUBLICATION_ID|	INTEGER|NOT NULL|	Identifies the associated publication.
+|SUBSCRIBER_ID|	INTEGER|	NOT NULL|	Identifies the associated subscriber.
+|SUBSCRIPTION_CODE|	VARCHAR|	NOT NULL|	 
+|DESTINATION_ENTITY|	VARCHAR|	NOT NULL|	 
+|SUBSCRIPTION_NAME|	VARCHAR|	NOT NULL|	 
+|DESTINATION_TYPE|	VARCHAR|	NOT NULL|	 
+|PROCESS_NAME|	VARCHAR|	NOT NULL|	 
+|START_DATE|	DATE|	NOT NULL|	 
+|END_DATE|	DATE|	NULL|	 
+|CREATED_DATE|	DATE|	NOT NULL|	Date that the record was created in the entity.
+|CREATED_BY|	VARCHAR|	NOT NULL|	Identifies the user that created the record in the entity.
+|MODIFIED_DATE|	DATE|	NULL|	Date that the record was last modified in the entity.
+|MODIFIED_BY|	VARCHAR|	NULL|	Identifies the user that last modified the record in the entity.
 ## Distribution
 Manages each of the issues and its mapping to a specific subscriber.
 |Attribute Name|Data Type|Nullable|Description|
 |--------------|---------|--------|-----------|
-ISSUE_ID	Integer		Sequence generated primary key value. Uniquely identifies each issue that is recorded in the table.
-SUBSCRIPTION_ID			Sequence generated primary key value. Uniquely identifies each subscriber that is recorded in the table.
-DISTRIBUTION_ID			 
-STATUS_ID			Sequence generated primary key value. Uniquely identifies each status maintained in the entity.
-CREATED_DATE			Date that the record was created in the entity.
-CREATED_BY			Identifies the user that created the record in the entity.
-MODIFIED_DATE			Date that the record was last modified in the entity.
-MODIFIED_BY			Identifies the user that last modified the record in the entity.
+ISSUE_ID|	Integer||		Sequence generated primary key value. Uniquely identifies each issue that is recorded in the table.
+|SUBSCRIPTION_ID|||			Sequence generated primary key value. Uniquely identifies each subscriber that is recorded in the table.
+|DISTRIBUTION_ID|||			 
+|STATUS_ID|||			Sequence generated primary key value. Uniquely identifies each status maintained in the entity.
+|CREATED_DATE|||			Date that the record was created in the entity.
+|CREATED_BY|||			Identifies the user that created the record in the entity.
+|MODIFIED_DATE|||			Date that the record was last modified in the entity.
+|MODIFIED_BY|||			Identifies the user that last modified the record in the entity.
 ## Distribution Status View
 |Attribute Name|Data Type|Nullable|Description|
 |--------------|---------|--------|-----------|
-DISTRIBUTION_ID			
-STATUS_CODE			
-ISSUE_NAME			
-DISRIBUTION_DESCRIPTION			
-SUBSCRIPTION_CODE			
-PROCESS_NAME			
-PUBLICATION_DATE			
-ISSUE_ID			
-PUBLICATION_ID			
-PUBLISHER_ID			
-SUBSCRIPTION_ID			
-PUBLISHER_CONTACT_ID			
-SUBSCRIBER_CONTACT_ID			
+|DISTRIBUTION_ID|||			
+|STATUS_CODE	|||		
+|ISSUE_NAME	|||		
+|DISRIBUTION_DESCRIPTION			|||
+|SUBSCRIPTION_CODE|||			
+|PROCESS_NAME	|||		
+|PUBLICATION_DATE|||			
+|ISSUE_ID	|||		
+|PUBLICATION_ID	|||		
+|PUBLISHER_ID	|||		
+|SUBSCRIPTION_ID|||			
+|PUBLISHER_CONTACT_ID	|||		
+|SUBSCRIBER_CONTACT_ID	|||		
 
 #	An Example
 ##	Publisher
 Assume there are two systems that will need to publish data for external consumption. These systems include: the IRB Replica and the Data Warehouse. Each of these publishers will equate to one entry within the Publisher Entity.
 
-PUBLISHER_ID	CONTACT_ID	PUBLISHER_CODE	PUBLISHER_NAME	PUBLISHER_TYPE
-1	3	IRB	Infinys Rating Billing	Database
-2	2	EDW	Enterprise Business Suite	Database
+|PUBLISHER_ID|CONTACT_ID|PUBLISHER_CODE|	PUBLISHER_NAME|	PUBLISHER_TYPE|
+|-|-|-|-|-|
+|1|	|3|	|IRB|	|Infinys Rating Billing	Database
+|2|	|2|	|EDW|	|Enterprise Business Suite	Database
+
 Note: Records highlighted in light blue will be referenced in a single walk through of publishing payment data to two systems. This note applies to all subsequent entities.
 
 ## Publication
 Each of these systems will create a set of feeds on a regular basis. Each category of feed will be managed in the publication table. The data blow defines nine publications among them Payments.
 
-PUBLICATION
-_ID	PUBLISHER
-_ID	PUBLICATION
-_CODE	PUBLICATION
-_NAME	PUBLICATION
-_TYPE
-1	1	CUST	Customer	D
-2	1	ACCT	Account	D
-3	1	LOS	Line of Service	D
-4	1	WO	Work Order	T
-5	1	PYMT	Payments	T
-6	1	ADJ	Adjustments	T
-7	1	USG	Usage	T
-8	1	TCR	Tax Compliance Report	T
-9	1	BILL	Bill Detail	S
+|PUBLICATION_ID|	PUBLISHER_ID|	PUBLICATION_CODE|	PUBLICATION_NAME|	PUBLICATION_TYPE|
+|-|-|-|--|-|
+|1|	1|	CUST|	Customer|	D|
+|2|	1|	ACCT|	Account|	D|
+|3|	1|	LOS|	Line of Service|	D|
+|4|	1|	WO|	Work Order|	T|
+|5|	1|	PYMT|	Payments|	T|
+|6|	1|	ADJ|	Adjustments|	T|
+|7|	1|	USG|	Usage|	T|
+|8|	1|	TCR|	Tax Compliance Report|	T|
+|9|	1|	BILL|	Bill Detail|	S|
 Note: the relationship to the publisher to its publisher.
 ## Issue
 Each instance of a publication will be managed as an issue. Several of the same publications can be issued in a single day. The example below displays to Payment issues and the feeds associated validation attributes.
-ISSUE
-_ID
-	PUBLICATION
-_ID
-	STATUS
-_ID
-	ISSUE
-_NAME
-	PUBLICATION
-_SEQ
-	FIRST
-_RECORD
-_SEQ	LAST
-_RECORD
-_SEQ
-1	1	2	CUST_00001_20091111	1	1	1000
-2	2	2	ACCT_00001_20091111	1	1	1000
-3	3	2	LOS_00001_20091111	1	1	1100
-4	4	2	WO_00001_20091111	1	1	2000
-5	5	2	PYMT_00001_20091111	1	1	99
-6	6	2	ADJ_00001_20091111	1	1	10
-…						
-13	4	2	WO_00002_20091111	2	2001	4000
-14	5	2	PYMT_00002_20091111	2	100	199
-15	6	2	ADJ_00002_20091111	2	11	99
+|ISSUE_ID|	PUBLICATION_ID|	STATUS_ID|	ISSUE_NAME|	PUBLICATION_SEQ|	FIRST_RECORD_SEQ|	LAST_RECORD_SEQ|
+|-|-|-|-|-|-|
+|1|	1|	2|	CUST_00001_20091111|	1|	1|	1000|
+|2|	2|	2|	ACCT_00001_20091111|	1|	1|	1000|
+|3|	3|	2|	LOS_00001_20091111|	1|	1|	1100|
+|4|	4|	2|	WO_00001_20091111|	1|	1|	2000|
+|5|	5|	2|	PYMT_00001_20091111|	1|	1|	99|
+|6|	6|	2|	ADJ_00001_20091111|	1|	1|	10|
+|…|	|	|			|	|||
+|13|	4|	2|	WO_00002_20091111|	2|	2001|	4000|
+|14|	5|	2|	PYMT_00002_20091111|	2|	100|	199|
+|15|	6|	2|	ADJ_00002_20091111|	2|	11|	99|
 ## Subscriber
 Subscribers are systems that will consume a issue from a publisher. In this instance we identify three systems that will consume data.
 SUBSCRIBER
