@@ -235,7 +235,7 @@ Note: the relationship to the publisher to its publisher.
 ## Issue
 Each instance of a publication will be managed as an issue. Several of the same publications can be issued in a single day. The example below displays to Payment issues and the feeds associated validation attributes.
 |ISSUE_ID|	PUBLICATION_ID|	STATUS_ID|	ISSUE_NAME|	PUBLICATION_SEQ|	FIRST_RECORD_SEQ|	LAST_RECORD_SEQ|
-|-|-|-|-|-|-|
+|-|-|-|-|-|-|-|
 |1|	1|	2|	CUST_00001_20091111|	1|	1|	1000|
 |2|	2|	2|	ACCT_00001_20091111|	1|	1|	1000|
 |3|	3|	2|	LOS_00001_20091111|	1|	1|	1100|
@@ -249,13 +249,14 @@ Each instance of a publication will be managed as an issue. Several of the same 
 ## Subscriber
 Subscribers are systems that will consume a issue from a publisher. In this instance we identify three systems that will consume data.
 |SUBSCRIBER_ID|	CONTACT_ID|	SUBSCRIBER_CODE|	SUBSCRIBER_NAME|	SUBSCRIBER_TYPE|
+|-|-|-|-|-----|
 |1|	2|	EDW|	Enterprise Data Warehouse|	Database|
 |2|	2|	EBS|	Enterprise Business Suite|	Database|
 |3|	2|	CDS|	Data Hub Data Services|	Database|
 ## Subscription
 The subscription entity maps the payment publication to two subscribers. Payments will be delivered to the EDW system and the CDS system.
 |SUBSCRIPTION_ID|	PUBLICATION_ID|	SUBSCRIBER_ID|	SUBSCRIPTION_CODE|	DESTINATION_ENTITY|
-|-|-|-|-|
+|-|-|-|-|-|
 |1|	1|	1|	IRB_EDW_CUST|	FS_Customer|
 |2|	2|	1|	IRB_EDW_ACCT|	FS_Account|
 |3|	3|	1|	IRB_EDW_LOS|	FS_Phone|
