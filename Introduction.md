@@ -26,3 +26,6 @@ A framework is required to manage the publication of data from a source system t
 |Target (2)|		Term used by ETL programming languages to identify the entity that will receive data from a data flow.
 
 An enterprise will source information from several file sources in order to consolidate that information into the data warehouse. Files are pulled from external vendors and internal sites and file shares via Data Hub scripts. The scripts will be housed in the Automate tool and fired on a regular schedule. The control structures that determine the files to pull for consumption are stored in the stage data base, ctl schema. As the PowerShell scripts identify new files SQL server is notified and SSIS packages kicked off. These systems will be available in the SBX, DME, QME and PROD environments.
+
+|[[Home]]|[[Key Concepts]]|
+|-|-|
