@@ -47,10 +47,10 @@ Interval processing comes in three flavors.
 1. Is History Met - If files arrive late there must be a method for getting processes back on their normal calendar. This check allows for catchup. Logic: Take the last execution and replace value with the SLA component. Subtract the interval. Gather a count of issues for the specific publication within the lookback window. If there are <= 1 the history is met. Otherwise, history is not met.
 
 The SLA time must be met in order to process. If either the Interval or History are met the publication may process.
-6.4	Data Hub Retry Scenarios
-6.4.1	Data Hub Exceeds Threshold
+##	Data Hub Retry Scenarios
+###	Data Hub Exceeds Threshold
 There will be instance when data hub processes become “stuck”. That is an package that was kicked off takes much longer than any previous run. In this instance we want to kill the initial load of an issue and retry the load process.
-6.4.1.1	Precondition
+####	Precondition
 An issue was attempted to load. 
-6.4.1.2	Action
-6.4.1.3	Postcondition
+####	Action
+####	Postcondition
