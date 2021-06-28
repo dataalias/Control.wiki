@@ -42,9 +42,9 @@ DataHub’s SSIS will manage publisher subscriber relationships between systems 
 This procedure gathers all the relevant information required by DataHub to process new data into the staging system. FTP and SHARE locations are returned for file-based connectors. TBL connectors are automatically entered when the interval is met.
 
 Interval processing comes in three flavors. 
-1) Is SLA Met - Determines if the specified SLA has been exceeded. The SLA must be exceeded in order for the publication to be processed. Logic: Replace the current date time with the SLA. If that time <= current time, the SLA is met.
-2) Is Interval Met - Determines if the interval has passed since the last issue for the publication was inserted. Logic: Take the last execution for the publication and replace it with the SLA. Add the interval to that value. If that <= Current data time the interval is met.
-3) Is History Met - If files arrive late there must be a method for getting processes back on their normal calendar. This check allows for catchup. Logic: Take the last execution and replace value with the SLA component. Subtract the interval. Gather a count of issues for the specific publication within the lookback window. If there are <= 1 the history is met. Otherwise, history is not met.
+1. Is SLA Met - Determines if the specified SLA has been exceeded. The SLA must be exceeded in order for the publication to be processed. Logic: Replace the current date time with the SLA. If that time <= current time, the SLA is met.
+1. Is Interval Met - Determines if the interval has passed since the last issue for the publication was inserted. Logic: Take the last execution for the publication and replace it with the SLA. Add the interval to that value. If that <= Current data time the interval is met.
+1. Is History Met - If files arrive late there must be a method for getting processes back on their normal calendar. This check allows for catchup. Logic: Take the last execution and replace value with the SLA component. Subtract the interval. Gather a count of issues for the specific publication within the lookback window. If there are <= 1 the history is met. Otherwise, history is not met.
 
 The SLA time must be met in order to process. If either the Interval or History are met the publication may process.
 6.4	Data Hub Retry Scenarios
