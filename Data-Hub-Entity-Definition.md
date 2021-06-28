@@ -150,14 +150,14 @@ Identifies a system that will consume information.
 |CREATED_BY	|||		
 |MODIFIED_DATE|||			
 |MODIFIED_BY|||			
-|SITE_URL|	VARCHAR(256)		Identifies SFTP/FTP site for publisher
-|SITE_USER|	VARCHAR(256)		Identifies Username for SFTP/FTP site
-|SITE_PASSWORD|	VARBINARY(8000)		Identifies Password for SFTP/FTP site
-|SITEHOSTKEYFINGERPRINT|	VARBINARY(8000)		Identifies Host key fingerprint for SFTP/FTP site
-|SITE_PORT|	VARCHAR(256)		Identifies Port to access SFTP/FTP site
-|SITE_PROTOCOL|	VARCHAR(256)		Identifies SFTP/FTP protocol used to access SFTP/FTP site
-|PRIVATEKEYPASSPHRASE|	VARBINARY(8000)		Identifies Encryption passphrase used by SFTP site
-|PRIVATEKEYFILE|	VARBINARY(8000)		Identifies Encryption file used by SFTP site
+|SITE_URL|	VARCHAR(256)||		Identifies SFTP/FTP site for publisher
+|SITE_USER|	VARCHAR(256)||		Identifies Username for SFTP/FTP site
+|SITE_PASSWORD|	VARBINARY(8000)||		Identifies Password for SFTP/FTP site
+|SITEHOSTKEYFINGERPRINT|	VARBINARY(8000)||		Identifies Host key fingerprint for SFTP/FTP site
+|SITE_PORT|	VARCHAR(256)|		Identifies Port to access SFTP/FTP site
+|SITE_PROTOCOL|	VARCHAR(256)|		Identifies SFTP/FTP protocol used to access SFTP/FTP site
+|PRIVATEKEYPASSPHRASE|	VARBINARY(8000)||		Identifies Encryption passphrase used by SFTP site
+|PRIVATEKEYFILE|	VARBINARY(8000)||		Identifies Encryption file used by SFTP site
 ## Subscription
 The Subscription entity manages the source to destinations mappings for each publication and their respective subscribers. 
 
@@ -248,37 +248,30 @@ Each instance of a publication will be managed as an issue. Several of the same 
 |15|	6|	2|	ADJ_00002_20091111|	2|	11|	99|
 ## Subscriber
 Subscribers are systems that will consume a issue from a publisher. In this instance we identify three systems that will consume data.
-SUBSCRIBER
-_ID	CONTACT
-_ID	SUBSCRIBER
-_CODE	SUBSCRIBER
-_NAME	SUBSCRIBER
-_TYPE
-1	2	EDW	Enterprise Data Warehouse	Database
-2	2	EBS	Enterprise Business Suite	Database
-3	2	CDS	Data Hub Data Services	Database
+|SUBSCRIBER_ID|	CONTACT_ID|	SUBSCRIBER_CODE|	SUBSCRIBER_NAME|	SUBSCRIBER_TYPE|
+|1|	2|	EDW|	Enterprise Data Warehouse|	Database|
+|2|	2|	EBS|	Enterprise Business Suite|	Database|
+|3|	2|	CDS|	Data Hub Data Services|	Database|
 ## Subscription
 The subscription entity maps the payment publication to two subscribers. Payments will be delivered to the EDW system and the CDS system.
-SUBSCRIPTION
-_ID	PUBLICATION
-_ID	SUBSCRIBER
-_ID	SUBSCRIPTION
-_CODE	DESTINATION_ENTITY
-1	1	1	IRB_EDW_CUST	FS_Customer
-2	2	1	IRB_EDW_ACCT	FS_Account
-3	3	1	IRB_EDW_LOS	FS_Phone
-4	4	1	IRB_EDW_WO	FS_Work_Order
-5	5	1	IRB_EDW_PYMT	FS_Payments
-6	5	3	IRB_CDS_PYMT	FS_Payments
-7	8	1	IRB_EDW_TCR	FS_TCR
-8	8	2	IRB_EBS_TCR	STG_TCR
+|SUBSCRIPTION_ID|	PUBLICATION_ID|	SUBSCRIBER_ID|	SUBSCRIPTION_CODE|	DESTINATION_ENTITY|
+|-|-|-|-|
+|1|	1|	1|	IRB_EDW_CUST|	FS_Customer|
+|2|	2|	1|	IRB_EDW_ACCT|	FS_Account|
+|3|	3|	1|	IRB_EDW_LOS|	FS_Phone|
+|4|	4|	1|	IRB_EDW_WO|	FS_Work_Order|
+|5|	5|	1|	IRB_EDW_PYMT|	FS_Payments|
+|6|	5|	3|	IRB_CDS_PYMT|	FS_Payments|
+|7|	8|	1|	IRB_EDW_TCR|	FS_TCR|
+|8|	8|	2|	IRB_EBS_TCR|	STG_TCR|
 ## Distribution
 The distribution table is and of itself is difficult to interpret. Please review Distribution_Status_View for more detail. That said the example below identifies that two Payment issues have been notified to two subscribing systems. 
-ISSUE_ID	SUBSCRIPTION_ID	DISTRIBUTION_ID	STATUS_ID
-…			
-4	4	4	3
-5	5	5	3
-5	6	6	3
-6	9	7	3
-…			
-13	4	16	3
+|ISSUE_ID|	SUBSCRIPTION_ID|	DISTRIBUTION_ID|	STATUS_ID|
+|-|-|-|-|
+|…||||			
+|4|	4|	4|	3|
+|5|	5|	5|	3|
+|5|	6|	6|	3|
+|6|	9|	7|	3|
+|…||||			
+|13|	4|	16|	3|
