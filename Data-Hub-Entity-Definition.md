@@ -110,53 +110,54 @@ MODIFIED_BY|	VARCHAR(30)||
 		
 ### Publication Type
 The PUBLICATION_TYPE attribute will define the method that information will be delivered within the data feed:
-Interval Id	Interval Code	Interval Name
-1	DLY	Daily
-2	HR	Hourly
-3	MIN	Minute
-4	MTHLY	Monthly
-6	WKLY	Weekly
-5	YRLY	Yearly
+|Interval Id|Interval Code|Interval Name|
+|---|---|---|
+|1|	DLY|	Daily
+|2|	HR|	Hourly
+|3|	MIN|	Minute
+|4|	MTHLY|	Monthly
+|6|	WKLY|	Weekly
+|5|	YRLY|	Yearly
 
 ## Issue
 Each instance of a publication will be managed as an issue. Attributes regarding the issue include: the publisher, the number of records in the issue, the min (record identifier) and the max (record identifier), etc. These attributes will allow subscribers to determine if a complete and valid data transfer was executed. Each issue identifier will be recorded on the subscriber to maintain source to target lineage.
 
 |Attribute Name|Data Type|Nullable|Description|
 |--------------|---------|--------|-----------|
-Issue Id	Integer		Unique identifier for a discrete instance of a publication.
-Publication Id	Integer		Identifies the parent publication
-First Record Id	Varchar(30)		The first record in a set of information
-Last Record Id	Varchar(30)		The identifier for the last record in a set of information
-Data Set Checksum	Varchar(128)		Checksum for all records in the data set.
-Record Count	Integer		Count of the number of records in a discrete publication.
-CREATE_DATE	DATETIME		
-CREATE_BY	VARCHAR(30)		
-MODIFIED_DATE	DATETIME		Based on the function of this table this value should never be used.
-MODIFIED_BY	VARCHAR(30)		Based on the function of this table this value should never be used.
-Retry Count	Integer		Count of number of times the ETL is tried for Issue record
+|Issue Id|	Integer||		Unique identifier for a discrete instance of a publication.
+|Publication Id|	Integer||	Identifies the parent publication
+|First Record Id|	Varchar(30)||	The first record in a set of information
+|Last Record Id|	Varchar(30)||	The identifier for the last record in a set of information
+|Data Set Checksum|	Varchar(128)||	Checksum for all records in the data set.
+|Record Count|	Integer||	Count of the number of records in a discrete publication.
+|CREATE_DATE|	DATETIME||		
+|CREATE_BY|	VARCHAR(30)||		
+|MODIFIED_DATE|	DATETIME||	Based on the function of this table this value should never be used.
+|MODIFIED_BY|	VARCHAR(30)||	Based on the function of this table this value should never be used.
+|Retry Count|	Integer||	Count of number of times the ETL is tried for Issue record
 ## Subscriber
 Identifies a system that will consume information.
 
 |Attribute Name|Data Type|Nullable|Description|
 |--------------|---------|--------|-----------|
-SUBSCRIBER_ID	Integer		Unique identifier for a discrete instance of a publication.
-CONTACT_ID			
-SUBSCRIBER_CODE			
-SUBSCRIBER_NAME			
-SUBSCRIBER_DESC			
-INTERFACE_CODE			
-CREATED_DATE			
-CREATED_BY			
-MODIFIED_DATE			
-MODIFIED_BY			
-SITE_URL	VARCHAR(256)		Identifies SFTP/FTP site for publisher
-SITE_USER	VARCHAR(256)		Identifies Username for SFTP/FTP site
-SITE_PASSWORD	VARBINARY(8000)		Identifies Password for SFTP/FTP site
-SITEHOSTKEYFINGERPRINT	VARBINARY(8000)		Identifies Host key fingerprint for SFTP/FTP site
-SITE_PORT	VARCHAR(256)		Identifies Port to access SFTP/FTP site
-SITE_PROTOCOL	VARCHAR(256)		Identifies SFTP/FTP protocol used to access SFTP/FTP site
-PRIVATEKEYPASSPHRASE	VARBINARY(8000)		Identifies Encryption passphrase used by SFTP site
-PRIVATEKEYFILE	VARBINARY(8000)		Identifies Encryption file used by SFTP site
+|SUBSCRIBER_ID|	Integer||Unique identifier for a discrete instance of a publication.
+|CONTACT_ID	|||		
+|SUBSCRIBER_CODE|||			
+|SUBSCRIBER_NAME|||			
+|SUBSCRIBER_DESC|||			
+|INTERFACE_CODE	|||		
+|CREATED_DATE	|||		
+|CREATED_BY	|||		
+|MODIFIED_DATE|||			
+|MODIFIED_BY|||			
+|SITE_URL|	VARCHAR(256)		Identifies SFTP/FTP site for publisher
+|SITE_USER|	VARCHAR(256)		Identifies Username for SFTP/FTP site
+|SITE_PASSWORD|	VARBINARY(8000)		Identifies Password for SFTP/FTP site
+|SITEHOSTKEYFINGERPRINT|	VARBINARY(8000)		Identifies Host key fingerprint for SFTP/FTP site
+|SITE_PORT|	VARCHAR(256)		Identifies Port to access SFTP/FTP site
+|SITE_PROTOCOL|	VARCHAR(256)		Identifies SFTP/FTP protocol used to access SFTP/FTP site
+|PRIVATEKEYPASSPHRASE|	VARBINARY(8000)		Identifies Encryption passphrase used by SFTP site
+|PRIVATEKEYFILE|	VARBINARY(8000)		Identifies Encryption file used by SFTP site
 ## Subscription
 The Subscription entity manages the source to destinations mappings for each publication and their respective subscribers. 
 
