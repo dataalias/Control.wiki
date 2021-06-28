@@ -49,31 +49,27 @@ Each time data is completed staging or a set of posting group dependencies are m
 
 |Attribute Name|Data Type|Nullable|Description|
 |--|--|--|--|
-|PostingGroupProcessingId|bigint (19) |NO||
-|PostingGroupBatchId|int (10) |NO||
-|PostingGroupId|int (10) |NO||
-|PostingGroupStatusId|int (10) |NO||
-|PGPBatchSeq|bigint (19) |NO||
-|SrcBatchSeq|bigint (19) |NO||
-|ProcessingModeCode|varchar (20) |NO||
-|DateId|int (10) |NO||
-|StartTime|datetime (3) |YES||
-|EndTime|datetime (3) |YES||
-|DurationChar|varchar (20) |NO||
-|DurationSec|int (10) |NO||
-|RecordCount|int (10) |NO||
-|RetryCount|int (10) |NO||
-|IssueId|bigint (19) |NO||
-|DistributionId|bigint (19) |NO||
-|ETLExecutionID|int (10) |YES||
-|CreatedBy|varchar (50) |NO||
-|CreatedDtm|datetime (3) |NO||
-|ModifiedBy|varchar (50) |YES||
-|ModifiedDtm|datetime (3) |YES||	
-			
-			
-			
-			
+|PostingGroupProcessingId|bigint (19) |no||
+|PostingGroupBatchId|int (10) |no||
+|PostingGroupId|int (10) |no||
+|PostingGroupStatusId|int (10) |no||
+|PGPBatchSeq|bigint (19) |no||
+|SrcBatchSeq|bigint (19) |no||
+|ProcessingModeCode|varchar (20) |no||
+|DateId|int (10) |no||
+|StartTime|datetime (3) |yes||
+|EndTime|datetime (3) |yes||
+|DurationChar|varchar (20) |no||
+|DurationSec|int (10) |no||
+|RecordCount|int (10) |no||
+|RetryCount|int (10) |no||
+|IssueId|bigint (19) |no||
+|DistributionId|bigint (19) |no||
+|ETLExecutionID|int (10) |yes||
+|CreatedBy|varchar (50) |no||
+|CreatedDtm|datetime (3) |no||
+|ModifiedBy|varchar (50) |yes||
+|ModifiedDtm|datetime (3) |yes||
 
 ## ProcessingMethod
 Determines what type of process will be executed to manage the ETL. SSIS, SQL Server Job, Data Factory PipeLine
