@@ -276,3 +276,20 @@ The distribution table is and of itself is difficult to interpret. Please review
 |6|	9|	7|	3|
 |…||||			
 |13|	4|	16|	3|
+|14|	5|	17|	3|
+|14|	6|	18|	3|
+|15|	9|	19|	3|
+|15|	10|	20|	3|
+
+## Distribution Status View
+This view allows the user to see the exact issue, its destination and the status of the subscriber’s process for consuming the feed. Two payment issues went to two distinct subscribers. Neither has been consumed by the subscriber.
+|DISTRIBUTION_ID|	STATUS_CODE|	ISSUE_NAME|	DISRIBUTION_DESCRIPTION|	SUBSCRIPTION_CODE|
+|-|-|-|-|-|
+|4|	DN|	WO_00001_20091111|	From: IRB.DF_Work_Order|    To: EDW.FS_Work_Order|    Date: 2009-11-11 11:52:45| 	IRB_EDW_WO|
+|5|	DN|	PYMT_00001_20091111|	From: IRB.DF_Payment|       To: EDW.FS_Payments|      Date: 2009-11-11 11:52:45| 	IRB_EDW_PYMT|
+|6|	DN|	PYMT_00001_20091111|	From: IRB.DF_Payment|       To: CDS.FS_Payments|      Date: 2009-11-11 11:52:45| 	IRB_CDS_PYMT|
+|7|	DN|	ADJ_00001_20091111|	From: IRB.DF_Adjustment|    To: EDW.FS_Adjustments|   Date: 2009-11-11 11:52:45| 	IRB_EDW_ADJ|
+|…|||||				
+|17|	DN|	PYMT_00002_20091111|	From: IRB.DF_Payment|       To: EDW.FS_Payments|      Date: 2009-11-11 11:52:45| 	IRB_EDW_PYMT|
+|18|	DN|	PYMT_00002_20091111|	From: IRB.DF_Payment|       To: CDS.FS_Payments|      Date: 2009-11-11 11:52:45| 	IRB_CDS_PYMT|
+|19|	DN|	ADJ_00002_20091111|	From: IRB.DF_Adjustment|    To: EDW.FS_Adjustments|   Date: 2009-11-11 11:52:45| 	IRB_EDW_ADJ|
