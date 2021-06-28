@@ -75,61 +75,74 @@ Each time data is completed staging or a set of posting group dependencies are m
 			
 			
 
-5.13	ProcessingMethod
+## ProcessingMethod
 Determines what type of process will be executed to manage the ETL. SSIS, SQL Server Job, Data Factory PipeLine
-Attribute Name	Data Type	Nullable	Description
-ProcessingMethodId			
-ProcessingMethodCode			
-5.13.1	Values
-Code	Name	Description
-SQLJ	SQL Job	The down stream posting group is fired vis a Microsoft SQL Server Agent Job.
-ADFP	Data Factory Pipeline	The downstream posting group is fired via a Microsoft Azure Data Factory Pipeline.
-SSIS	SQL Server Integration Services	The downstream posting group is fired via a Microsoft SQL Server Information Services ETL package.
-SQLP	SQL Stored Procedure	The downstream posting group is fired via a Microsoft SQL Server Stored Procedure (T-SQL).
+|Attribute Name|Data Type|Nullable|Description|
+|--|--|--|--|
+|ProcessingMethodId|int (10) |no||
+|ProcessingMethodCode|varchar (20) |no||
+|ProcessingMethodName|varchar (250) |no||
+|ProcessingMethodDesc|varchar (1000) |no||
+|CreatedBy|varchar (50) |no||
+|CreatedDtm|datetime (3) |no||
+|ModifiedBy|varchar (50) |yes||
+|ModifiedDtm|datetime (3) |yes||
+		
+### Values
+|Code|	Name|	Description|
+|--|--|--|
+|SQLJ|	SQL Job|	The down stream posting group is fired vis a Microsoft SQL Server Agent Job.
+|ADFP|	Data Factory Pipeline|	The downstream posting group is fired via a Microsoft Azure Data Factory Pipeline.
+|SSIS|	SQL Server Integration Services|	The downstream posting group is fired via a Microsoft SQL Server Information Services ETL package.
+|SQLP|	SQL Stored Procedure|	The downstream posting group is fired via a Microsoft SQL Server Stored Procedure (T-SQL).
 
-5.14	ProcessingMode
+## ProcessingMode
 Determines the mode the process will run in Normal, Retry, Initial Load, Restatement
-Attribute Name	Data Type	Nullable	Description
-ProceddingModeId			
-ProceddingModeCode			
-5.14.1	Values
-Code	Name	Description
-INIT	Initial	The process is intended to run for the first time. This characteristically has some special processing in the form of load a great deal of historical information.
-NORM	Normal	The process is intended to run during a regular interval. This characteristically pulls any changes from the source and loads them to the target.
-RETRY	Retry	If a normal process fails, the posting group can be set to retry. In this instance there is a clean up of any failed processes and associated data. Then the process will attempt to run normally again.
-REST	Restatement	An intentional rerun of the process over a given time period with logic that differs from the original. Can also be employed to rerun a normal process during a time period that is known to have bad data.
-5.15	An Example
-5.15.1	Posting Group
+|Attribute Name|Data Type|Nullable|Description|
+|--|--|--|--|
+|ProcessingModeId|int (10) |no||
+|ProcessingModeCode|varchar (20) |no||
+|ProcessingModeName|varchar (250) |no||
+|ProcessingModeDesc|varchar (1000) |no||
+|CreatedBy|varchar (50) |no||
+|CreatedDtm|datetime (3) |no||
+|ModifiedBy|varchar (50) |yes||
+|ModifiedDtm|datetime (3) |yes||		
+### Values
+|Code|	Name|	Description|
+|--|--|--|
+|INIT|	Initial|	The process is intended to run for the first time. This characteristically has some special processing in the form of load a great deal of historical information.|
+|NORM|	Normal|	The process is intended to run during a regular interval. This characteristically pulls any changes from the source and loads them to the target.|
+|RETRY|	Retry|	If a normal process fails, the posting group can be set to retry. In this instance there is a clean up of any failed processes and associated data. Then the process will attempt to run normally again.|
+|REST|	Restatement|	An intentional rerun of the process over a given time period with logic that differs from the original. Can also be employed to rerun a normal process during a time period that is known to have bad data.|
+## An Example
+### Posting Group
 Defines a specific unit of work that will be executed within the system. Five units of work need to complete. Three files must be loaded followed by a dimension load and finally a fact load.
-Posting Group Id	Posting Group Name		
-…			
-10	Product		
-11	Staff		
-12	Sales		
-13	Product Staff Dim Load		
-14	Sales Fact Load		
-…			
-5.15.2	Posting Group Dependency
+|Posting Group Id|	Posting Group Name|
+|--|--|
+|…||			
+|10|	Product|
+|11|	Staff|
+|12|	Sales|
+|13|	Product Staff Dim Load|
+|14|	Sales Fact Load|
+|…|		|	
+###	Posting Group Dependency
 Defines the order posting group will execute.
-Posting Group Dependency Id	Parent Posting Group Id	Child Posting Group Id	Dependency Name
-…			
-100	13	10	Product Staff Dim Load
-101	13	11	Product Staff Dim Load
-102	14	13	Sales Fact Load
-103	14	12	Sales Fact Load
-…			
-5.15.3	Posting Group Batch
+|Posting Group Dependency Id|	Parent Posting Group Id|	Child Posting Group Id|	Dependency Name|
+|--|--|--|--|
+|…|||			
+|100|13|10|Product Staff Dim Load|
+|101|13|11|Product Staff Dim Load|
+|102|14|13|Sales Fact Load|
+|103|14|12|Sales Fact Load|
+|…|||			
+### Posting Group Batch
 Identifies a single day’s set of work.
-Posting Group Batch Id	Date Int		
-…			
+|PostingGroupBatchId|DateInt		|
+|--|--|
+|…||
 			
-			
-			
-5.15.4	Posting Group Processing
+###	Posting Group Processing
 Highlights each execution of a posting group.
 
-			
-			
-			
-			
-			
