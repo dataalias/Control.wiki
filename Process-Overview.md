@@ -20,29 +20,29 @@ Records in the issue tables will transition through several states:
 *Issue Archived ‘IA’ – The stage table has been consumed by all subscribers and has been archived and lastly removed from the staging table.
 *Issue Retry ‘IR’ – The issue record failed due to some reason and it needs to be retried.
  
-6.2.2	Distribution
+## Distribution
 Records in the issue tables will transition through several states:
-•	Distribution Awaiting Notification ‘DN’ – Issue record was created and the trigger created a distribution record as well. 
-•	Distribution Notification Sent ‘DT’ – Distribution has been notified to the subscribing systems posting group controls.
-•	Data Load Complete ‘DC’ – Distribution has been consumed by subscribing systems.
-•	Distribution Failed ‘DF’ – Distribution has failed to be consumed by subscribing system
+* Distribution Awaiting Notification ‘DN’ – Issue record was created and the trigger created a distribution record as well. 
+* Distribution Notification Sent ‘DT’ – Distribution has been notified to the subscribing systems posting group controls.
+* Data Load Complete ‘DC’ – Distribution has been consumed by subscribing systems.
+* Distribution Failed ‘DF’ – Distribution has failed to be consumed by subscribing system
  
-6.2.3	Posting Group Processing
+##	Posting Group Processing
 Posting group processing allows users to determine the overall state of all process that run during a given day.
-•	Posting Group Ready ‘PI’ – Posting group has had at least on child process completed and is getting the initial entry in the PostingGroupProcessing table.
-•	Posting Group Queued ‘PQ’ - The posting group is now being called for execution. This status is set by ExecutePostingGroup.
-•	Posting Group Processing ‘PP’ - The package for loading the posting group is running.
-•	Posting Group Complete ‘PC’ - Posting Group has completed.
-•	Posting Group Failed ‘PF’ - Posting Group has failed to complete.
- 
-6.3	SSIS Notification Processes
+* Posting Group Ready ‘PI’ – Posting group has had at least on child process completed and is getting the initial entry in the PostingGroupProcessing table.
+* Posting Group Queued ‘PQ’ - The posting group is now being called for execution. This status is set by ExecutePostingGroup.
+* Posting Group Processing ‘PP’ - The package for loading the posting group is running.
+* Posting Group Complete ‘PC’ - Posting Group has completed.
+* Posting Group Failed ‘PF’ - Posting Group has failed to complete.
+
+## SSIS Notification Processes
 DataHub’s SSIS will manage publisher subscriber relationships between systems that need to transfer data. A publisher will write a publication record to its locally managed publication entity or an exposed web service. If these services are not available datahub will actively look for data based on ctl meta data. The ETL processes will be invoked via the Data Hub for new publications. Upon completion of all subscribers’ consumption of the publisher’s data a notification must be written to the publication system stating that the source data can be purged.
-6.3.1	SLAs
+
+## SLAs
 This procedure gathers all the relevant information required by DataHub to process new data into the staging system. FTP and SHARE locations are returned for file-based connectors. TBL connectors are automatically entered when the interval is met.
 
 Interval processing comes in three flavors. 
-1) Is SLA Met - Determines if the specified SLA has been exceeded. The SLA must be exceeded in order for the publication to be processed. Logic: Replace the current
-date time with the SLA. If that time <= current time, the SLA is met.
+1) Is SLA Met - Determines if the specified SLA has been exceeded. The SLA must be exceeded in order for the publication to be processed. Logic: Replace the current date time with the SLA. If that time <= current time, the SLA is met.
 2) Is Interval Met - Determines if the interval has passed since the last issue for the publication was inserted. Logic: Take the last execution for the publication and replace it with the SLA. Add the interval to that value. If that <= Current data time the interval is met.
 3) Is History Met - If files arrive late there must be a method for getting processes back on their normal calendar. This check allows for catchup. Logic: Take the last execution and replace value with the SLA component. Subtract the interval. Gather a count of issues for the specific publication within the lookback window. If there are <= 1 the history is met. Otherwise, history is not met.
 
