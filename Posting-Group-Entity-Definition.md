@@ -1,7 +1,7 @@
 5.8	Posting Group Schema
  
 For a complete listing of attributes, data types and further schema definition review the ER Studio model.
-5.9	PostingGroup
+##	PostingGroup
 The Posting Group table contains the play sheet for the ETL jobs processing on the data warehouse. This table manages the actual process name (jobs or packages) that are executed as part of each “day’s” batch. 
 |Attribute Name|Data Type|Nullable|Description|
 |--|--|--|--|
