@@ -1,5 +1,4 @@
 # Publisher Subscriber Schema
- 
 
 Publication entities will be managed in the staging or data lake data feed area. Records will be maintained for each classification of feed in the publisher table and individual publications (issues) of each data feed will be recorded in the publication table.
 
@@ -10,15 +9,15 @@ Entities will take advantage of the following common attributes. They are presen
 |--------------|---------|--------|-----------|
 |Table Name Id|	INTEGER||	Unique identifier for the table typically built from a sequence generator.|
 |SRC_*|	VARCHAR(100)||		A natural key value that will be maintained to traceability reason in the PUB/SUB tables. |
-|*_CODE|	VARCHAR(10)||	Code value for the record.|
-|*_NAME|	VARCHAR(50)||	Name value for the record.|
-|*_DESC|	VARCHAR(100)||	Description for the record.|
-|*_TYPE|	VARCHAR(30)||	Type of the record.|
-|*_EMAIL|	VARCHAR(100)||	Email address to be notified.|
-|CREATED_DATE|	DATETIME||	Identifies the point in time when the record was created.|
-|CREATE_BY|	VARCHAR(30)||	Identifies the user or system that created the record.|
-|MODIFIED_DATE|	DATETIME||	Identifies the point in time when the record was last modified.|
-|MODIFIED_BY|	VARCHAR(30)||	Identifies the user or system that last modified the record.|
+|*Code|	VARCHAR(10)||	Code value for the record.|
+|*Name|	VARCHAR(50)||	Name value for the record.|
+|*Desc|	VARCHAR(100)||	Description for the record.|
+|*Type|	VARCHAR(30)||	Type of the record.|
+|CreatedBy|	VARCHAR(30)||	Identifies the user or system that created the record.|
+|CreatedDtm|	DATETIME||	Identifies the point in time when the record was created.|
+|ModifiedBy|	VARCHAR(30)||	Identifies the user or system that last modified the record.|
+|ModifiedDtm|	DATETIME||	Identifies the point in time when the record was last modified.|
+
 
 ## Ref_Status
 This entity maintains the various statuses, their codes and descriptions.
