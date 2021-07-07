@@ -7,8 +7,8 @@ Subscriptions will be managed by Data Hub. The bus will be responsible for routi
 Entities will take advantage of the following common attributes. They are presented here to ensure consist naming and context across entities. Common entities are share across all of the objects listed 
 |Attribute Name|Data Type|Nullable|Description|
 |--------------|---------|--------|-----------|
-|Table Name Id|	INTEGER||	Unique identifier for the table typically built from a sequence generator.|
-|SRC_*|	VARCHAR(100)||		A natural key value that will be maintained to traceability reason in the PUB/SUB tables. |
+|<TableName>Id|	INTEGER||	Unique identifier for the table typically built from a sequence generator.|
+|Src*|	VARCHAR(100)||	A natural key value that will be maintained to traceability reason in the PUB/SUB tables. |
 |*Code|	VARCHAR(10)||	Code value for the record.|
 |*Name|	VARCHAR(50)||	Name value for the record.|
 |*Desc|	VARCHAR(100)||	Description for the record.|
