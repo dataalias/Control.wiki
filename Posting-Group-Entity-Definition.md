@@ -1,4 +1,4 @@
-5.8	Posting Group Schema
+## Posting Group Schema
  
 For a complete listing of attributes, data types and further schema definition review the ER Studio model.
 ##	PostingGroup
