@@ -64,13 +64,6 @@ This entity identifies systems that will publish data for downstream systems con
 |PUBLISHER_TYPE|	VARCHAR(30)||		Defines if the publisher is predominately database feeds or file feeds.
 |INTERFACE_CODE|	VARCHAR(20)||		Identifies the type of interface used to publish data 
 |SITE_URL|	VARCHAR(256)||		Identifies SFTP/FTP site for publisher
-|SITE_USER|	VARCHAR(256)||		Identifies Username for SFTP/FTP site
-|SITE_PASSWORD|	VARBINARY(8000)||		Identifies Password for SFTP/FTP site
-|SITEHOSTKEYFINGERPRINT|	VARBINARY(8000)||		Identifies Host key fingerprint for SFTP/FTP site
-|SITE_PORT|	VARCHAR(256)||		Identifies Port to access SFTP/FTP site
-|SITE_PROTOCOL|	VARCHAR(256)||		Identifies SFTP/FTP protocol used to access SFTP/FTP site
-|PRIVATEKEYPASSPHRASE|	VARBINARY(8000)||		Identifies Encryption passphrase used by SFTP site
-|PRIVATEKEYFILE|	VARBINARY(8000)||		Identifies Encryption file used by SFTP site
 |CREATE_DATE|	DATETIME||		Identifies the point in time when the record was created.
 |CREATE_BY|	VARCHAR(30)||		Identifies the user or system that created the record.
 |MODIFIED_DATE|	DATETIME||		Identifies the point in time when the record was last modified.
