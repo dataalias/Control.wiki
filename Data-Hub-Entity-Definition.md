@@ -3,6 +3,10 @@
 Publication entities will be managed in the staging or data lake data feed area. Records will be maintained for each classification of feed in the publisher table and individual publications (issues) of each data feed will be recorded in the publication table.
 
 Subscriptions will be managed by Data Hub. The bus will be responsible for routing the appropriate publications to the subscribing systems that will consume the data.
+
+## Diagram
+![Data Hub ER Diagram](https://blueelysium.net/wp-content/uploads/2022/06/image001-755x1024.png)
+
 ## Common
 Entities will take advantage of the following common attributes. They are presented here to ensure consist naming and context across entities. Common entities are share across all of the objects listed 
 |Attribute Name|Data Type|Nullable|Description|
