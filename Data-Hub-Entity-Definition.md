@@ -147,13 +147,7 @@ Identifies a system that will consume information.
 |MODIFIED_DATE|||			
 |MODIFIED_BY|||			
 |SITE_URL|	VARCHAR(256)||		Identifies SFTP/FTP site for publisher
-|SITE_USER|	VARCHAR(256)||		Identifies Username for SFTP/FTP site
-|SITE_PASSWORD|	VARBINARY(8000)||		Identifies Password for SFTP/FTP site
-|SITEHOSTKEYFINGERPRINT|	VARBINARY(8000)||		Identifies Host key fingerprint for SFTP/FTP site
-|SITE_PORT|	VARCHAR(256)|		Identifies Port to access SFTP/FTP site
-|SITE_PROTOCOL|	VARCHAR(256)|		Identifies SFTP/FTP protocol used to access SFTP/FTP site
-|PRIVATEKEYPASSPHRASE|	VARBINARY(8000)||		Identifies Encryption passphrase used by SFTP site
-|PRIVATEKEYFILE|	VARBINARY(8000)||		Identifies Encryption file used by SFTP site
+
 ## Subscription
 The Subscription entity manages the source to destinations mappings for each publication and their respective subscribers. 
 
