@@ -111,8 +111,8 @@ CREATE_BY|	VARCHAR(30)||		Identifies the user or system that created the record.
 MODIFIED_DATE|	DATETIME||		
 MODIFIED_BY|	VARCHAR(30)||
 		
-### Publication Type
-The PUBLICATION_TYPE attribute will define the method that information will be delivered within the data feed:
+### Interval
+The Interval attribute will define the frequency the data feed wlll be delivered:
 |Interval Id|Interval Code|Interval Name|
 |---|---|---|
 |1|	DLY|	Daily
