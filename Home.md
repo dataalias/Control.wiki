@@ -8,3 +8,5 @@ A deep dive into the entities that make up the Data Hub system.
 A deep dive into the entities that make up the Posting Group system.
 # [[Process Overview]]
 Demonstrates how the Data Hub and Posting Groups systems interact.
+# [[deUtils Data Hub]]
+Defines the Data Hub python class.
